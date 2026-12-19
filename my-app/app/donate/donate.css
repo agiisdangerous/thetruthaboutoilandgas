@@ -1,0 +1,291 @@
+/* Donations Page (/donate) */
+.donate-page-shell {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+
+.donate-hero {
+    flex: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 20px 0 64px;
+}
+
+.donate-card {
+    width: min(100%, 820px);
+    padding: clamp(28px, 4.5vw, 56px);
+    border: 1px solid var(--green-border);
+    border-radius: 24px;
+    background: linear-gradient(135deg, var(--green-tint) 0%, #f8fbf9 55%, var(--background) 100%);
+    box-shadow:
+        0 20px 50px rgba(20, 83, 45, 0.08),
+        0 4px 16px rgba(20, 83, 45, 0.05),
+        inset 0 1px 0 rgba(255, 255, 255, 0.8);
+}
+
+.donate-card-header {
+    text-align: center;
+    margin-bottom: 36px;
+}
+
+.donate-title {
+    margin: 0 0 14px;
+    color: var(--text);
+    font-family: "Inter", Arial, sans-serif;
+    font-size: clamp(32px, 4.2vw, 54px);
+    font-weight: 800;
+    letter-spacing: -1.6px;
+    line-height: 1.08;
+}
+
+.donate-caption {
+    max-width: 620px;
+    margin: 0 auto;
+    color: var(--muted);
+    font-size: clamp(16px, 1.5vw, 20px);
+    line-height: 1.55;
+}
+
+.donate-selector-block {
+    padding: 26px;
+    border: 1px solid var(--line);
+    border-radius: 18px;
+    background: var(--background);
+    margin-bottom: 28px;
+}
+
+.donate-label-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    margin-bottom: 16px;
+}
+
+.donate-step-label {
+    color: var(--green-accent);
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.15em;
+}
+
+.donate-selected-badge {
+    padding: 5px 12px;
+    border-radius: 999px;
+    border: 1px solid var(--green-border);
+    background: var(--green-tint);
+    color: var(--green);
+    font-size: 13px;
+    font-weight: 700;
+}
+
+.donate-amounts-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 12px;
+}
+
+.donate-amount-btn {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 2px;
+    height: 60px;
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    background: var(--surface);
+    color: var(--text);
+    font-family: "Inter", Arial, sans-serif;
+    font-size: 22px;
+    font-weight: 700;
+    cursor: pointer;
+    transition:
+        background 0.18s ease,
+        border-color 0.18s ease,
+        transform 0.15s ease,
+        box-shadow 0.18s ease;
+}
+
+.donate-amount-btn:hover {
+    border-color: var(--green-border);
+    background: var(--green-tint);
+    transform: translateY(-2px);
+}
+
+.donate-amount-btn.is-selected {
+    border-color: var(--green);
+    background: var(--green);
+    color: #ffffff;
+    box-shadow: 0 6px 18px rgba(20, 83, 45, 0.22);
+}
+
+.donate-currency {
+    color: var(--green-accent);
+    font-size: 17px;
+    font-weight: 600;
+}
+
+.donate-amount-btn.is-selected .donate-currency {
+    color: #ffffff;
+}
+
+.donate-custom-wrap {
+    display: flex;
+    align-items: center;
+    height: 60px;
+    padding: 0 14px;
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    background: var(--surface);
+    transition: border-color 0.18s ease, box-shadow 0.18s ease, background 0.18s ease;
+}
+
+.donate-custom-wrap:focus-within,
+.donate-custom-wrap.is-selected {
+    border-color: var(--green);
+    background: var(--background);
+    box-shadow: 0 0 0 3px rgba(20, 83, 45, 0.14);
+}
+
+.donate-custom-prefix {
+    color: var(--green-accent);
+    font-family: "Inter", Arial, sans-serif;
+    font-size: 18px;
+    font-weight: 700;
+    margin-right: 4px;
+}
+
+.donate-custom-input {
+    width: 100%;
+    border: 0;
+    outline: none;
+    background: transparent;
+    color: var(--text);
+    font-family: "Inter", Arial, sans-serif;
+    font-size: 19px;
+    font-weight: 700;
+}
+
+.donate-custom-input::placeholder {
+    color: var(--muted);
+    font-weight: 500;
+}
+
+.donate-impact-note {
+    margin: 18px 0 0;
+    padding-top: 16px;
+    border-top: 1px solid var(--line);
+    color: var(--green);
+    font-size: 15px;
+    line-height: 1.45;
+    text-align: center;
+}
+
+.donate-actions {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 14px;
+}
+
+.donate-submit-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    width: 100%;
+    padding: 18px 32px;
+    border: 1px solid var(--green);
+    border-radius: 999px;
+    background: var(--green);
+    color: #ffffff;
+    font-family: "Inter", Arial, sans-serif;
+    font-size: clamp(18px, 2vw, 22px);
+    font-weight: 800;
+    letter-spacing: -0.3px;
+    text-align: center;
+    transition:
+        background 0.18s ease,
+        border-color 0.18s ease,
+        transform 0.15s ease,
+        box-shadow 0.18s ease;
+}
+
+.donate-submit-btn:hover {
+    background: var(--green-hover);
+    border-color: var(--green-hover);
+    transform: translateY(-1px);
+    box-shadow: 0 10px 24px rgba(20, 83, 45, 0.22);
+}
+
+.donate-embed-toggle {
+    border: 0;
+    background: transparent;
+    color: var(--green);
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    padding: 6px 12px;
+    transition: color 0.18s ease;
+}
+
+.donate-embed-toggle:hover {
+    color: var(--green-hover);
+}
+
+.donate-instructions {
+    margin: 14px 0 0;
+    color: var(--muted);
+    font-size: 13px;
+    text-align: center;
+}
+
+.donate-instructions strong {
+    color: var(--text);
+}
+
+.donate-kofi-embed-wrap {
+    margin-top: 24px;
+    padding: 12px;
+    border: 1px solid var(--line);
+    border-radius: 18px;
+    background: var(--background);
+    box-shadow: 0 4px 16px rgba(20, 83, 45, 0.06);
+    overflow: hidden;
+}
+
+.donate-kofi-iframe {
+    display: block;
+    width: 100%;
+    border: 0;
+    border-radius: 12px;
+    background: var(--background);
+}
+
+@media (max-width: 760px) {
+    .donate-hero {
+        padding: 8px 12px 44px;
+    }
+
+    .donate-card {
+        padding: 24px 18px;
+        border-radius: 18px;
+    }
+
+    .donate-selector-block {
+        padding: 18px 14px;
+    }
+
+    .donate-amounts-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 10px;
+    }
+
+    .donate-amount-btn,
+    .donate-custom-wrap {
+        height: 54px;
+        font-size: 19px;
+    }
+}
